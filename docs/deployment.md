@@ -4,30 +4,34 @@ Deep dive referenced from `AGENTS.md`. Read this before touching `next.config.ts
 `vercel.json`, `drizzle.config.ts` or the release workflow. Deploying, and anything that writes to a database that
 is not the local docker one, needs a maintainer's go ahead first.
 
-Vercel for the application, Neon for Postgres. Local development stays on your own local Postgres; nothing here
-changes that.
+The hosted instance runs on Coolify, on a netcup server in Nuremberg, with its Postgres on the same server and
+Cloudflare in front. Local development stays on your own local Postgres; nothing here changes that.
 
-- **The data stays in the EU.** The Neon project lives in `aws-eu-central-1`, AWS Europe (Frankfurt), and
-  `vercel.json` pins functions to `fra1`, the Vercel region in the same city. This is a requirement, not a
-  performance tuning choice: an import is special category personal data under GDPR and KVKK. Neon's London region
-  `aws-eu-west-2` is **not** an EU region and must not be used for this.
-- **`DATABASE_URL` is what the application runs on, and in production it is the pooled endpoint**, the hostname
-  with `-pooler` in it. `src/lib/db/index.ts` and `scripts/seed-contracts.ts` read it and nothing else. The
-  application is what forces the choice: a Vercel function opens a connection per invocation, which
-  [Neon lists](https://neon.com/docs/connect/connection-pooling) as the classic way to exhaust a direct endpoint,
-  where a 0.25 CU compute allows 104 connections with seven reserved. The pooled endpoint takes 10,000.
+- **The application and the database stay in the EU.** This is a requirement, not a performance tuning choice: an
+  import is special category personal data under GDPR and KVKK.
+- **The backups and the traffic are the accepted exceptions.** Database dumps go to a Cloudflare R2 bucket that
+  carries a Western Europe location hint, which
+  [R2 treats as best effort](https://developers.cloudflare.com/r2/reference/data-location/) rather than a guarantee,
+  and Cloudflare decrypts the traffic it carries. The privacy policy states both, so changing either one, the host
+  or the backup retention means a new policy version.
+- **The hosted instance migrates and seeds in its start command**, so a new contract version is in the database after
+  the next deploy and goes live when its `publishedAt` has passed.
+- **`DATABASE_URL` is what the application runs on.** `src/lib/db/index.ts` and `scripts/seed-contracts.ts` read it
+  and nothing else. The hosted instance reaches Postgres directly. On Vercel with Neon it has to be the pooled
+  endpoint, the hostname with `-pooler` in it: a Vercel function opens a connection per invocation, which
+  [Neon lists](https://neon.com/docs/connect/connection-pooling) as the classic way to exhaust a direct endpoint.
 - **`DATABASE_URL_UNPOOLED` is the direct endpoint, and Drizzle Kit is the only thing that reads it.**
   `drizzle.config.ts` prefers it and falls back to `DATABASE_URL` when it is empty or unset, because the same Neon
   page advises against schema migrations over PgBouncer: a tool may need session state transaction pooling does
   not keep, and a migration that fails with something that looks unrelated is the first thing to suspect. A
-  Postgres reached directly has no pooler to route around, so a local checkout, the docker compose and CI all
-  leave it unset and run on the one variable. Seeding stays on `DATABASE_URL` because it is ordinary inserts,
-  which transaction pooling handles.
-- **No client side pool on top of the pooled endpoint.** Neon runs PgBouncer already, and stacking a second pool
-  on it causes connection conflicts.
-- **`pg` is the right driver here and no Neon specific package is needed.** `@neondatabase/serverless` exists for
-  edge runtimes that cannot open a TCP socket. This app runs on the Node runtime, where Neon documents `pg` as the
-  standard choice, so the driver already in `package.json` is the one to keep.
+  Postgres reached directly has no pooler to route around, so the hosted instance, a local checkout, the docker
+  compose and CI all leave it unset and run on the one variable. Seeding stays on `DATABASE_URL` because it is
+  ordinary inserts, which transaction pooling handles.
+- **No client side pool on top of a pooled endpoint.** Neon runs PgBouncer already, and stacking a second pool on it
+  causes connection conflicts.
+- **`pg` is the right driver, on Neon too, and no Neon specific package is needed.** `@neondatabase/serverless`
+  exists for edge runtimes that cannot open a TCP socket. This app runs on the Node runtime, where Neon documents
+  `pg` as the standard choice, so the driver already in `package.json` is the one to keep.
 - **A Vercel function may not receive or return more than 4.5 MB**, it is a platform limit no config raises, and
   the caller sees a platform error rather than anything the handler wrote:
   [functions/limitations](https://vercel.com/docs/functions/limitations#request-body-size). A single night of

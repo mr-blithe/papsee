@@ -4,17 +4,19 @@ export type ContractSeed = PublishedContract
 
 const PUBLISHED_AT = new Date('2026-08-10T00:00:00.000Z')
 const VERSION = '2026-08-10'
+const PRIVACY_PUBLISHED_AT = new Date('2027-01-09T00:00:00.000Z')
+const PRIVACY_VERSION = '2027-01-09'
 
 export const CONTRACT_SEEDS = [
   {
     type: 'privacy',
     locale: 'en',
-    version: VERSION,
+    version: PRIVACY_VERSION,
     title: 'Privacy policy',
     summary: 'How PapSee collects, uses, stores, shares and deletes account and PAP therapy data.',
-    publishedAt: PUBLISHED_AT,
+    publishedAt: PRIVACY_PUBLISHED_AT,
     contentHtml: `
-      <p><strong>Effective date:</strong> 10 August 2026</p>
+      <p><strong>Effective date:</strong> 9 January 2027</p>
       <p>This policy applies when you visit PapSee, create an account, import PAP device files, use the therapy screens, or contact us. PapSee determines how the personal data described here is processed. You can send privacy requests through the <a href="/contact">contact page</a>.</p>
 
       <h2>Data we process</h2>
@@ -22,9 +24,9 @@ export const CONTRACT_SEEDS = [
         <li><strong>Account data:</strong> name, email address, authentication records and, if you choose Google sign-in, identifiers supplied by Google.</li>
         <li><strong>Profile data:</strong> optional date of birth, height, weight, diagnosis date, diagnosis AHI and device guide selection.</li>
         <li><strong>Health and device data:</strong> files imported from your PAP device, device information, therapy settings, sessions, respiratory events, signal samples, derived indices, charts and statistics. This may be health data and special category personal data.</li>
-        <li><strong>Sharing data:</strong> when you create a link to show your therapy data to someone else, we store a one-way hash of that link, the moment it stops working and the moment you created it. The link itself is never stored, so it cannot be shown to you again or recovered by us.</li>
+        <li><strong>Sharing data:</strong> when you create a link to show your therapy data to someone else, we store a one-way hash of that link, the moment it stops working and the moment you created it. We do not save the link itself with your account, so it cannot be shown to you again. When someone opens it, its address is recorded in the server access log, like the address of every other page.</li>
         <li><strong>Contact data:</strong> your name, email address, selected topic, message and our correspondence with you.</li>
-        <li><strong>Technical data:</strong> session and security records, IP address, request metadata, device and browser information, and service error records needed to operate and protect the service.</li>
+        <li><strong>Technical data:</strong> session and security records, IP address, request metadata including the addresses of the pages opened, which can contain the date of a night you viewed, device and browser information, and service error records needed to operate and protect the service.</li>
       </ul>
       <p>We obtain this data from you, your browser, your chosen authentication provider and the PAP device files you decide to import. We do not obtain clinical records from healthcare providers.</p>
 
@@ -43,27 +45,29 @@ export const CONTRACT_SEEDS = [
       <h2>Service providers and disclosures</h2>
       <p>Only providers that need data to perform a service for PapSee receive it. They process it under their own applicable terms and data protection obligations.</p>
       <ul>
-        <li>Vercel hosts and runs the application in Frankfurt, Germany.</li>
-        <li>Neon hosts the primary PostgreSQL database in Frankfurt, Germany.</li>
+        <li>netcup, a German hosting company, provides the server in Nuremberg, Germany, on which the application and its primary PostgreSQL database run.</li>
+        <li>Cloudflare carries all traffic between your browser and our server. To do this it decrypts the traffic and encrypts it again, so everything you send or view, including therapy data, passes through its network.</li>
+        <li>Cloudflare also stores the backups of our database. They contain account, profile and therapy data.</li>
+        <li>Vercel and Neon hosted the application and the database in Frankfurt, Germany, until 9 January 2027. The previous database stays with Neon as a fallback and is deleted by 8 February 2027 at the latest.</li>
         <li>Google receives authentication requests only if you choose Google sign-in.</li>
         <li>PostHog processes product usage events on servers in the European Union.</li>
-        <li>Cloudflare processes the contact form challenge used to prevent automated abuse, and routes the usage events described above to PostHog.</li>
-        <li>The configured email provider processes contact messages sent through the contact form.</li>
+        <li>Cloudflare processes the challenge on the contact and sign-up forms used to prevent automated abuse, and routes the usage events described above to PostHog.</li>
+        <li>The configured email provider processes contact messages sent through the contact form, and the address confirmations and security codes we email to you.</li>
         <li>Public authorities or other recipients may receive data only when disclosure is legally required or necessary to establish, exercise or defend legal claims.</li>
       </ul>
       <p>We do not make imported PAP files or therapy results public. A share link you create is the one way another person can read your nights, it discloses them to whoever holds the link, and choosing to send it is yours alone.</p>
 
       <h2>International transfers</h2>
-      <p>The application and primary database are hosted in the European Union. Some providers may process limited account, security, authentication or contact data in other countries. When a transfer is subject to the GDPR, it must rely on a valid transfer mechanism, such as an adequacy decision, appropriate contractual safeguards, or explicit consent where that ground is legally available. You may ask for information about the safeguard relevant to your data through the contact page.</p>
+      <p>The application and primary database are hosted in Germany. Cloudflare is based in the United States and runs a worldwide network, so it may process your traffic outside the European Union. We have asked Cloudflare to store the database backups in Western Europe, but this is a preference and not a guarantee, so backups may also be stored outside the European Union. Both the traffic and the backups can include health data. Cloudflare's data processing addendum applies the standard contractual clauses of the European Commission to transfers covered by the GDPR. Other providers may process limited account, security, authentication or contact data in other countries. When a transfer is subject to the GDPR, it must rely on a valid transfer mechanism, such as an adequacy decision, appropriate contractual safeguards, or explicit consent where that ground is legally available. You may ask for information about the safeguard relevant to your data through the contact page.</p>
 
       <h2>Retention and deletion</h2>
       <ul>
         <li>Account, profile and imported therapy data are kept while your account remains open, unless you delete an import or request account deletion earlier.</li>
         <li>Contact correspondence may be kept for up to two years after the request is closed so we can follow up and document the response.</li>
         <li>A share link record is kept until you stop it or it stops working, and expired records are removed the next time you create a link. Deleting your account removes them with everything else.</li>
-        <li>Security and service logs are normally kept for up to 90 days unless a specific incident requires longer investigation.</li>
+        <li>Security and service logs are normally kept for up to 90 days unless a specific incident requires longer investigation. The server access log is overwritten when it reaches a fixed size, so how long an entry stays there depends on traffic.</li>
         <li>Data required by law or needed for a legal claim may be kept for the applicable statutory period.</li>
-        <li>Deleted data may remain in encrypted, access-restricted backups until the backup rotation completes. It is not restored for ordinary use.</li>
+        <li>Deleted data may remain in access-restricted backups until the backup rotation completes, normally after about 30 days. The copies stored with Cloudflare are encrypted at rest. Backups are not restored for ordinary use.</li>
       </ul>
       <p>When a retention period ends, data is deleted or irreversibly anonymised.</p>
 
@@ -72,7 +76,7 @@ export const CONTRACT_SEEDS = [
       <p>PapSee also sets a product analytics cookie, provided by PostHog, that counts pages opened and a short list of named actions: creating an account, signing in, finishing an import, opening the example patient and sending a contact message. Web addresses are stripped of their query and fragment before they leave your browser, so the date of a night you were reading is never sent. Clicks, form contents, keystrokes and screen recordings are not collected, and imported therapy data is never sent. PapSee does not use advertising cookies and does not build advertising or profiling audiences.</p>
 
       <h2>Security</h2>
-      <p>We use access controls, encrypted network connections, account separation, restricted infrastructure locations and other technical and organisational measures appropriate to the data handled by the service. No internet service can guarantee absolute security. Keep your account credentials confidential and tell us promptly if you suspect unauthorised access.</p>
+      <p>We use access controls, encrypted network connections, account separation and other technical and organisational measures appropriate to the data handled by the service. No internet service can guarantee absolute security. Keep your account credentials confidential and tell us promptly if you suspect unauthorised access.</p>
 
       <h2>Your rights</h2>
       <p>Depending on the law that applies to you, you may have the right to:</p>
@@ -100,12 +104,12 @@ export const CONTRACT_SEEDS = [
   {
     type: 'privacy',
     locale: 'tr',
-    version: VERSION,
+    version: PRIVACY_VERSION,
     title: 'Gizlilik politikası',
     summary: 'PapSee hesap ve PAP tedavi verilerini nasıl toplar, kullanır, saklar, paylaşır ve siler.',
-    publishedAt: PUBLISHED_AT,
+    publishedAt: PRIVACY_PUBLISHED_AT,
     contentHtml: `
-      <p><strong>Yürürlük tarihi:</strong> 10 Ağustos 2026</p>
+      <p><strong>Yürürlük tarihi:</strong> 9 Ocak 2027</p>
       <p>Bu politika PapSee'yi ziyaret ettiğinizde, hesap oluşturduğunuzda, PAP cihazı dosyalarını içe aktardığınızda, tedavi ekranlarını kullandığınızda veya bizimle iletişime geçtiğinizde uygulanır. PapSee, burada açıklanan kişisel verilerin nasıl işleneceğini belirler. Gizlilik taleplerinizi <a href="/tr/contact">iletişim sayfası</a> üzerinden iletebilirsiniz.</p>
 
       <h2>İşlediğimiz veriler</h2>
@@ -113,9 +117,9 @@ export const CONTRACT_SEEDS = [
         <li><strong>Hesap verileri:</strong> ad, e-posta adresi, kimlik doğrulama kayıtları ve Google ile giriş yapmayı seçerseniz Google tarafından sağlanan tanımlayıcılar.</li>
         <li><strong>Profil verileri:</strong> isteğe bağlı doğum tarihi, boy, kilo, tanı tarihi, tanı AHI değeri ve cihaz rehberi seçimi.</li>
         <li><strong>Sağlık ve cihaz verileri:</strong> PAP cihazınızdan içe aktardığınız dosyalar, cihaz bilgileri, tedavi ayarları, kullanım aralıkları, solunum olayları, sinyal örnekleri, hesaplanan indeksler, grafikler ve istatistikler. Bunlar sağlık verisi ve özel nitelikli kişisel veri olabilir.</li>
-        <li><strong>Paylaşım verileri:</strong> tedavi verilerinizi başka birine göstermek için bir bağlantı oluşturduğunuzda, bu bağlantının tek yönlü özetini, ne zaman çalışmayı bırakacağını ve ne zaman oluşturulduğunu saklarız. Bağlantının kendisi hiçbir zaman saklanmaz; bu nedenle size yeniden gösterilemez ve bizim tarafımızdan geri getirilemez.</li>
+        <li><strong>Paylaşım verileri:</strong> tedavi verilerinizi başka birine göstermek için bir bağlantı oluşturduğunuzda, bu bağlantının tek yönlü özetini, ne zaman çalışmayı bırakacağını ve ne zaman oluşturulduğunu saklarız. Bağlantının kendisini hesabınızla birlikte saklamayız; bu nedenle size yeniden gösterilemez. Biri bağlantıyı açtığında adresi, açılan diğer tüm sayfaların adresleri gibi sunucu erişim kaydına yazılır.</li>
         <li><strong>İletişim verileri:</strong> adınız, e-posta adresiniz, seçtiğiniz konu, mesajınız ve sizinle yaptığımız yazışmalar.</li>
-        <li><strong>Teknik veriler:</strong> hizmeti çalıştırmak ve korumak için gereken oturum ve güvenlik kayıtları, IP adresi, istek bilgileri, cihaz ve tarayıcı bilgileri ile hizmet hata kayıtları.</li>
+        <li><strong>Teknik veriler:</strong> hizmeti çalıştırmak ve korumak için gereken oturum ve güvenlik kayıtları, IP adresi, açılan sayfaların adresleri dâhil istek bilgileri (bu adresler görüntülediğiniz gecenin tarihini içerebilir), cihaz ve tarayıcı bilgileri ile hizmet hata kayıtları.</li>
       </ul>
       <p>Bu verileri sizden, tarayıcınızdan, seçtiğiniz kimlik doğrulama sağlayıcısından ve içe aktarmaya karar verdiğiniz PAP cihazı dosyalarından elde ederiz. Sağlık hizmeti sunucularından klinik kayıt almayız.</p>
 
@@ -134,27 +138,29 @@ export const CONTRACT_SEEDS = [
       <h2>Hizmet sağlayıcılar ve aktarımlar</h2>
       <p>Yalnızca PapSee adına bir hizmet sunmak için veriye ihtiyaç duyan sağlayıcılar veri alır. Bu sağlayıcılar kendi geçerli koşulları ve veri koruma yükümlülükleri kapsamında işlem yapar.</p>
       <ul>
-        <li>Vercel, uygulamayı Almanya'nın Frankfurt şehrinde barındırır ve çalıştırır.</li>
-        <li>Neon, birincil PostgreSQL veritabanını Almanya'nın Frankfurt şehrinde barındırır.</li>
+        <li>Bir Alman barındırma şirketi olan netcup, uygulamanın ve birincil PostgreSQL veritabanının çalıştığı sunucuyu Almanya'nın Nürnberg şehrinde sağlar.</li>
+        <li>Cloudflare, tarayıcınız ile sunucumuz arasındaki tüm trafiği taşır. Bunun için trafiğin şifresini çözer ve yeniden şifreler; bu nedenle tedavi verileri dâhil gönderdiğiniz ve görüntülediğiniz her şey Cloudflare ağından geçer.</li>
+        <li>Cloudflare ayrıca veritabanımızın yedeklerini saklar. Yedekler hesap, profil ve tedavi verilerini içerir.</li>
+        <li>Vercel ve Neon, uygulamayı ve veritabanını 9 Ocak 2027 tarihine kadar Almanya'nın Frankfurt şehrinde barındırdı. Önceki veritabanı, geri dönüş gerekebileceği için bir süre daha Neon'da kalır ve en geç 8 Şubat 2027 tarihinde silinir.</li>
         <li>Google, yalnızca Google ile giriş yapmayı seçerseniz kimlik doğrulama isteklerini alır.</li>
         <li>PostHog, ürün kullanım olaylarını Avrupa Birliği'ndeki sunucularda işler.</li>
-        <li>Cloudflare, otomatik kötüye kullanımı önlemek için iletişim formundaki doğrulama işlemini yürütür ve yukarıda anlatılan kullanım olaylarını PostHog'a yönlendirir.</li>
-        <li>Yapılandırılmış e-posta sağlayıcısı, iletişim formu üzerinden gönderilen mesajları işler.</li>
+        <li>Cloudflare, otomatik kötüye kullanımı önlemek için iletişim ve kayıt formlarındaki doğrulama işlemini yürütür ve yukarıda anlatılan kullanım olaylarını PostHog'a yönlendirir.</li>
+        <li>Yapılandırılmış e-posta sağlayıcısı, iletişim formu üzerinden gönderilen mesajları ve size e-postayla gönderdiğimiz adres doğrulama iletileri ile güvenlik kodlarını işler.</li>
         <li>Kamu kurumları veya diğer alıcılar yalnızca açıklamanın hukuken zorunlu olduğu ya da hukuki taleplerin oluşturulması, kullanılması veya savunulması için gerektiği durumlarda veri alabilir.</li>
       </ul>
       <p>İçe aktarılan PAP dosyalarını veya tedavi sonuçlarını herkese açık hâle getirmeyiz. Oluşturduğunuz paylaşım bağlantısı, başka bir kişinin gecelerinizi okuyabilmesinin tek yoludur; bu geceler bağlantıyı elinde tutan kişiye açıklanır ve bağlantıyı gönderme kararı yalnızca size aittir.</p>
 
       <h2>Yurt dışına veri aktarımı</h2>
-      <p>Uygulama ve birincil veritabanı Avrupa Birliği'nde barındırılır. Bazı sağlayıcılar sınırlı hesap, güvenlik, kimlik doğrulama veya iletişim verilerini başka ülkelerde işleyebilir. GDPR veya KVKK kapsamındaki bir aktarım, yeterlilik kararı, uygun sözleşmesel güvence veya bu hukuki sebebin kullanılabildiği durumlarda açık rıza gibi geçerli bir aktarım mekanizmasına dayanmalıdır. Verilerinize uygulanan güvence hakkında iletişim sayfasından bilgi isteyebilirsiniz.</p>
+      <p>Uygulama ve birincil veritabanı Almanya'da barındırılır. Cloudflare, Amerika Birleşik Devletleri merkezlidir ve dünya çapında bir ağ işletir; bu nedenle trafiğinizi Avrupa Birliği dışında da işleyebilir. Veritabanı yedeklerinin Batı Avrupa'da saklanmasını Cloudflare'den talep ettik, ancak bu bir tercihtir ve garanti değildir; yedekler Avrupa Birliği dışında da saklanabilir. Hem trafik hem de yedekler sağlık verisi içerebilir. Cloudflare'in veri işleme sözleşmesi, GDPR kapsamındaki aktarımlara Avrupa Komisyonu'nun standart sözleşme maddelerini uygular. Diğer sağlayıcılar sınırlı hesap, güvenlik, kimlik doğrulama veya iletişim verilerini başka ülkelerde işleyebilir. GDPR veya KVKK kapsamındaki bir aktarım, yeterlilik kararı, uygun sözleşmesel güvence veya bu hukuki sebebin kullanılabildiği durumlarda açık rıza gibi geçerli bir aktarım mekanizmasına dayanmalıdır. Verilerinize uygulanan güvence hakkında iletişim sayfasından bilgi isteyebilirsiniz.</p>
 
       <h2>Saklama ve silme</h2>
       <ul>
         <li>Hesap, profil ve içe aktarılan tedavi verileri, bir içe aktarımı silmediğiniz veya daha erken hesap silme talebinde bulunmadığınız sürece hesabınız açıkken saklanır.</li>
         <li>İletişim yazışmaları, takip yapabilmek ve yanıtı belgelemek için talep kapatıldıktan sonra en fazla iki yıl saklanabilir.</li>
         <li>Paylaşım bağlantısı kaydı, siz durdurana veya bağlantı çalışmayı bırakana kadar saklanır; süresi dolmuş kayıtlar yeni bir bağlantı oluşturduğunuzda silinir. Hesabınızı sildiğinizde diğer her şeyle birlikte kaldırılır.</li>
-        <li>Güvenlik ve hizmet kayıtları, belirli bir olay daha uzun inceleme gerektirmedikçe normalde en fazla 90 gün saklanır.</li>
+        <li>Güvenlik ve hizmet kayıtları, belirli bir olay daha uzun inceleme gerektirmedikçe normalde en fazla 90 gün saklanır. Sunucu erişim kaydının üzerine, belirli bir boyuta ulaştığında yeniden yazılır; bu nedenle bir kaydın orada ne kadar kalacağı trafiğe bağlıdır.</li>
         <li>Kanunen saklanması gereken veya hukuki bir talep için gerekli veriler, geçerli kanuni süre boyunca saklanabilir.</li>
-        <li>Silinen veriler, yedekleme döngüsü tamamlanana kadar şifreli ve erişimi kısıtlı yedeklerde kalabilir. Olağan kullanım için geri yüklenmez.</li>
+        <li>Silinen veriler, yedekleme döngüsü tamamlanana kadar, normalde yaklaşık 30 gün, erişimi kısıtlı yedeklerde kalabilir. Cloudflare'de saklanan kopyalar şifreli olarak tutulur. Yedekler olağan kullanım için geri yüklenmez.</li>
       </ul>
       <p>Saklama süresi sona erdiğinde veriler silinir veya geri döndürülemeyecek biçimde anonimleştirilir.</p>
 
@@ -163,7 +169,7 @@ export const CONTRACT_SEEDS = [
       <p>PapSee ayrıca PostHog tarafından sağlanan bir ürün analitiği çerezi kullanır. Bu çerez, açılan sayfaları ve adı belirli birkaç işlemi sayar: hesap oluşturma, giriş yapma, içe aktarımı tamamlama, örnek hastayı açma ve iletişim mesajı gönderme. Web adresleri tarayıcınızdan çıkmadan önce sorgu ve parça bölümlerinden arındırılır, böylece okuduğunuz gecenin tarihi hiçbir zaman gönderilmez. Tıklamalar, form içerikleri, tuş vuruşları ve ekran kayıtları toplanmaz; içe aktarılan tedavi verileri hiçbir zaman gönderilmez. PapSee reklam çerezi kullanmaz ve reklam veya profilleme kitleleri oluşturmaz.</p>
 
       <h2>Güvenlik</h2>
-      <p>Hizmetin işlediği verilere uygun erişim kontrolleri, şifreli ağ bağlantıları, hesap ayrımı, sınırlandırılmış altyapı konumları ve diğer teknik ve idari tedbirleri uygularız. Hiçbir internet hizmeti mutlak güvenlik garanti edemez. Hesap bilgilerinizi gizli tutun ve yetkisiz erişimden şüphelenirseniz bize gecikmeden bildirin.</p>
+      <p>Hizmetin işlediği verilere uygun erişim kontrolleri, şifreli ağ bağlantıları, hesap ayrımı ve diğer teknik ve idari tedbirleri uygularız. Hiçbir internet hizmeti mutlak güvenlik garanti edemez. Hesap bilgilerinizi gizli tutun ve yetkisiz erişimden şüphelenirseniz bize gecikmeden bildirin.</p>
 
       <h2>Haklarınız</h2>
       <p>Size uygulanan mevzuata göre şu haklara sahip olabilirsiniz:</p>
