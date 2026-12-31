@@ -9,6 +9,7 @@ import { consumeAccountConfirmation } from '@/lib/account-confirmation.server'
 import { sendSignInCodeMail, sendVerificationMail } from '@/lib/auth-mail.server'
 import { SIGN_IN_CODE_EXPIRY_MINUTES, VERIFICATION_LINK_EXPIRY_MINUTES } from '@/lib/auth-mail'
 import { isIpBanned } from '@/lib/admin/repository'
+import { clientIpHeader } from '@/lib/client-ip'
 import { db } from '@/lib/db'
 import { IP_BAN_ERROR_CODE, isAuthEntryPath } from '@/lib/ip-ban'
 import { LEGAL_ACCEPTANCE_ERROR_CODE, hasLegalAcceptance, requiresLegalAcceptance } from '@/lib/legal-acceptance'
@@ -50,6 +51,7 @@ const adminPermissions = defaultAc.newRole({
 
 export const auth = betterAuth({
   database: drizzleAdapter(db, { provider: 'pg', transaction: true }),
+  advanced: { ipAddress: { ipAddressHeaders: [clientIpHeader(process.env)] } },
   emailAndPassword: { enabled: true, requireEmailVerification: isAccountMailEnabled },
   emailVerification: isAccountMailEnabled
     ? {

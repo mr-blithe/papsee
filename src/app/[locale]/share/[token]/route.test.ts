@@ -13,7 +13,9 @@ vi.mock('@/lib/therapy/repository', () => ({
 
 const { GET } = await import('./route')
 
-const ORIGIN = 'https://papsee.test'
+// What `request.url` holds in the self hosted image: the address the server is bound to, not the host
+// the reader typed.
+const BIND_ORIGIN = 'https://0.0.0.0:3000'
 const TOKEN = 'a-token'
 const NOT_FOUND_DIGEST = 'NEXT_HTTP_ERROR_FALLBACK;404'
 
@@ -27,7 +29,7 @@ type Outcome =
  */
 async function redeem(locale: string): Promise<Outcome> {
   try {
-    const response = await GET(new NextRequest(`${ORIGIN}/${locale}/share/${TOKEN}`), {
+    const response = await GET(new NextRequest(`${BIND_ORIGIN}/${locale}/share/${TOKEN}`), {
       params: Promise.resolve({ locale, token: TOKEN }),
     })
 
@@ -43,13 +45,13 @@ describe('share redeem handler', () => {
     findShareByTokenHash.mockResolvedValue(null)
   })
 
-  it('sends a reader holding a live link to the panel, on this origin', async () => {
+  it('sends a reader holding a live link to the panel, on the host they came through', async () => {
     findShareByTokenHash.mockResolvedValue({ userId: 'owner', expiresAt: new Date(Date.now() + 60_000) })
 
     expect(await redeem('en')).toEqual({
       kind: 'redirect',
       status: 307,
-      location: `${ORIGIN}/panel/overview`,
+      location: '/panel/overview',
     })
   })
 
@@ -59,15 +61,15 @@ describe('share redeem handler', () => {
     expect(await redeem('tr')).toEqual({
       kind: 'redirect',
       status: 307,
-      location: `${ORIGIN}/tr/panel/overview`,
+      location: '/tr/panel/overview',
     })
   })
 
-  it('sends a dead link to the share notice, on this origin', async () => {
+  it('sends a dead link to the share notice, on the host it came through', async () => {
     expect(await redeem('en')).toEqual({
       kind: 'redirect',
       status: 307,
-      location: `${ORIGIN}/share`,
+      location: '/share',
     })
   })
 
