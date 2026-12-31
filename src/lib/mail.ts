@@ -8,8 +8,8 @@ const MAX_PORT = 65_535
 
 const RESEND_HOST = 'smtp.resend.com'
 const RESEND_USER = 'resend'
-// Resend's second implicit TLS port. Hosting companies commonly block outgoing 465 and 587, and the
-// hosted instance's does.
+// Resend's second implicit TLS port. Hosting companies commonly block outgoing 465 and 587, which leaves
+// a self hosted copy on a rented server unable to connect.
 const RESEND_PORT = 2465
 
 export interface Mail {
