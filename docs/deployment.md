@@ -60,8 +60,16 @@ the README documents them, so a change that only works on Vercel is a broken cha
 - **`CLIENT_IP_HEADER` names the header the visitor's address arrives in**, `x-forwarded-for` when unset. Traefik
   [overwrites that one](https://doc.traefik.io/traefik/routing/entrypoints/#forwarded-headers) unless it trusts the
   hop in front, so behind Cloudflare every reader would share an edge address: one IP ban would block strangers and
-  the sign in limit would be spent by all of them together. `cf-connecting-ip` fixes that, and it is only as
-  trustworthy as the firewall that keeps requests from reaching the server around Cloudflare.
+  the sign in limit would be spent by all of them together. `cf-connecting-ip` fixes that, but
+  anyone who reaches the server around Cloudflare can write that header themselves, which bypasses both.
+- **So the two are set together: the variable, and a proxy rule that admits Cloudflare only.** The hosted instance
+  carries a Traefik [`ipAllowList`](https://doc.traefik.io/traefik/reference/routing-configuration/http/middlewares/ipallowlist/)
+  of [Cloudflare's ranges](https://www.cloudflare.com/ips/) on its own routers, as container labels, so other sites
+  on the server are untouched. The labels are written by hand: a domain change has to rewrite them, and a change in
+  Cloudflare's list has to reach them. The ranges are shared by every Cloudflare customer, so the rule proves that a
+  request came through Cloudflare and not that it came through this zone. Only
+  [mTLS with a certificate of your own or a Tunnel](https://developers.cloudflare.com/fundamentals/reference/http-headers/#trust-visitor-ip-headers)
+  would.
 - **`robots.ts` and `sitemap.ts` are `force-dynamic` for that reason.** Next
   [caches both by default](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap), which
   bakes in whatever domain the build machine knew. On Vercel that is right by accident; for an image built before
