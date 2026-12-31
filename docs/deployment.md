@@ -4,7 +4,7 @@ Deep dive referenced from `AGENTS.md`. Read this before touching `next.config.ts
 `vercel.json`, `drizzle.config.ts` or the release workflow. Deploying, and anything that writes to a database that
 is not the local docker one, needs a maintainer's go ahead first.
 
-The hosted instance runs on Coolify, on a netcup server in Nuremberg, with its Postgres on the same server and
+The hosted instance is self hosted: the application and its Postgres run in containers on one server in the EU, with
 Cloudflare in front. Local development stays on your own local Postgres; nothing here changes that.
 
 - **The application and the database stay in the EU.** This is a requirement, not a performance tuning choice: an
