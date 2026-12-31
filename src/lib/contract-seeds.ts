@@ -4,8 +4,8 @@ export type ContractSeed = PublishedContract
 
 const PUBLISHED_AT = new Date('2026-08-10T00:00:00.000Z')
 const VERSION = '2026-08-10'
-const PRIVACY_PUBLISHED_AT = new Date('2027-01-09T00:00:00.000Z')
-const PRIVACY_VERSION = '2027-01-09'
+const PRIVACY_PUBLISHED_AT = new Date('2026-12-31T00:00:00.000Z')
+const PRIVACY_VERSION = '2026-12-31'
 
 export const CONTRACT_SEEDS = [
   {
@@ -16,7 +16,7 @@ export const CONTRACT_SEEDS = [
     summary: 'How PapSee collects, uses, stores, shares and deletes account and PAP therapy data.',
     publishedAt: PRIVACY_PUBLISHED_AT,
     contentHtml: `
-      <p><strong>Effective date:</strong> 9 January 2027</p>
+      <p><strong>Effective date:</strong> 31 December 2026</p>
       <p>This policy applies when you visit PapSee, create an account, import PAP device files, use the therapy screens, or contact us. PapSee determines how the personal data described here is processed. You can send privacy requests through the <a href="/contact">contact page</a>.</p>
 
       <h2>Data we process</h2>
@@ -48,7 +48,7 @@ export const CONTRACT_SEEDS = [
         <li>netcup, a German hosting company, provides the server in Nuremberg, Germany, on which the application and its primary PostgreSQL database run.</li>
         <li>Cloudflare carries all traffic between your browser and our server. To do this it decrypts the traffic and encrypts it again, so everything you send or view, including therapy data, passes through its network.</li>
         <li>Cloudflare also stores the backups of our database. They contain account, profile and therapy data.</li>
-        <li>Vercel and Neon hosted the application and the database in Frankfurt, Germany, until 9 January 2027. The previous database stays with Neon as a fallback and is deleted by 8 February 2027 at the latest.</li>
+        <li>Vercel and Neon hosted the application and the database in Frankfurt, Germany, until 31 December 2026. The previous database stays with Neon as a fallback and is deleted by 30 January 2027 at the latest.</li>
         <li>Google receives authentication requests only if you choose Google sign-in.</li>
         <li>PostHog processes product usage events on servers in the European Union.</li>
         <li>Cloudflare processes the challenge on the contact and sign-up forms used to prevent automated abuse, and routes the usage events described above to PostHog.</li>
@@ -109,7 +109,7 @@ export const CONTRACT_SEEDS = [
     summary: 'PapSee hesap ve PAP tedavi verilerini nasıl toplar, kullanır, saklar, paylaşır ve siler.',
     publishedAt: PRIVACY_PUBLISHED_AT,
     contentHtml: `
-      <p><strong>Yürürlük tarihi:</strong> 9 Ocak 2027</p>
+      <p><strong>Yürürlük tarihi:</strong> 31 Aralık 2026</p>
       <p>Bu politika PapSee'yi ziyaret ettiğinizde, hesap oluşturduğunuzda, PAP cihazı dosyalarını içe aktardığınızda, tedavi ekranlarını kullandığınızda veya bizimle iletişime geçtiğinizde uygulanır. PapSee, burada açıklanan kişisel verilerin nasıl işleneceğini belirler. Gizlilik taleplerinizi <a href="/tr/contact">iletişim sayfası</a> üzerinden iletebilirsiniz.</p>
 
       <h2>İşlediğimiz veriler</h2>
@@ -141,7 +141,7 @@ export const CONTRACT_SEEDS = [
         <li>Bir Alman barındırma şirketi olan netcup, uygulamanın ve birincil PostgreSQL veritabanının çalıştığı sunucuyu Almanya'nın Nürnberg şehrinde sağlar.</li>
         <li>Cloudflare, tarayıcınız ile sunucumuz arasındaki tüm trafiği taşır. Bunun için trafiğin şifresini çözer ve yeniden şifreler; bu nedenle tedavi verileri dâhil gönderdiğiniz ve görüntülediğiniz her şey Cloudflare ağından geçer.</li>
         <li>Cloudflare ayrıca veritabanımızın yedeklerini saklar. Yedekler hesap, profil ve tedavi verilerini içerir.</li>
-        <li>Vercel ve Neon, uygulamayı ve veritabanını 9 Ocak 2027 tarihine kadar Almanya'nın Frankfurt şehrinde barındırdı. Önceki veritabanı, geri dönüş gerekebileceği için bir süre daha Neon'da kalır ve en geç 8 Şubat 2027 tarihinde silinir.</li>
+        <li>Vercel ve Neon, uygulamayı ve veritabanını 31 Aralık 2026 tarihine kadar Almanya'nın Frankfurt şehrinde barındırdı. Önceki veritabanı, geri dönüş gerekebileceği için bir süre daha Neon'da kalır ve en geç 30 Ocak 2027 tarihinde silinir.</li>
         <li>Google, yalnızca Google ile giriş yapmayı seçerseniz kimlik doğrulama isteklerini alır.</li>
         <li>PostHog, ürün kullanım olaylarını Avrupa Birliği'ndeki sunucularda işler.</li>
         <li>Cloudflare, otomatik kötüye kullanımı önlemek için iletişim ve kayıt formlarındaki doğrulama işlemini yürütür ve yukarıda anlatılan kullanım olaylarını PostHog'a yönlendirir.</li>
