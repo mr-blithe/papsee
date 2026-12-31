@@ -57,6 +57,11 @@ the README documents them, so a change that only works on Vercel is a broken cha
 - **`SITE_DOMAIN` names the host, without a scheme.** `getSiteUrl()` prefers it over
   `VERCEL_PROJECT_PRODUCTION_URL`, which is how an image built by a stranger learns where it is served from.
   Vercel keeps working untouched because the variable is simply unset there.
+- **`CLIENT_IP_HEADER` names the header the visitor's address arrives in**, `x-forwarded-for` when unset. Traefik
+  [overwrites that one](https://doc.traefik.io/traefik/routing/entrypoints/#forwarded-headers) unless it trusts the
+  hop in front, so behind Cloudflare every reader would share an edge address: one IP ban would block strangers and
+  the sign in limit would be spent by all of them together. `cf-connecting-ip` fixes that, and it is only as
+  trustworthy as the firewall that keeps requests from reaching the server around Cloudflare.
 - **`robots.ts` and `sitemap.ts` are `force-dynamic` for that reason.** Next
   [caches both by default](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/sitemap), which
   bakes in whatever domain the build machine knew. On Vercel that is right by accident; for an image built before

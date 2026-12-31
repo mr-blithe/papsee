@@ -4,6 +4,7 @@ import { getAdminSession } from '@/lib/admin/access'
 import { banIp, listBannedIps } from '@/lib/admin/repository'
 import { apiError } from '@/lib/api'
 import { auth } from '@/lib/auth'
+import { clientIpHeader } from '@/lib/client-ip'
 
 export const runtime = 'nodejs'
 
@@ -17,7 +18,7 @@ const MAX_REASON_LENGTH = 200
 function canonicalIp(value: unknown): string | null {
   if (typeof value !== 'string' || isIP(value.trim()) === 0) return null
 
-  return getIp(new Headers({ 'x-forwarded-for': value.trim() }), auth.options)
+  return getIp(new Headers({ [clientIpHeader(process.env)]: value.trim() }), auth.options)
 }
 
 export async function GET() {
