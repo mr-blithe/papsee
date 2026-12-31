@@ -58,6 +58,11 @@ Better Auth over Drizzle over Postgres, email and password plus Google. Local de
   `requireEmailVerification`, the `emailVerification` block, the `twoFactor` plugin and the enrolment hooks exist
   at all, the same way `isGoogleEnabled` gates Google, because a self hosted instance without a mailbox could
   otherwise never register anyone. Arming one half without the other is a bug.
+- **`RESEND_API_KEY` is a second way to fill in the same mailbox, not a second mail path.** With the key and
+  `SMTP_FROM` set, `parseSmtpEnvironment` answers with [Resend's SMTP server](https://resend.com/docs/send-with-smtp)
+  and ignores the other `SMTP_*` values, so nodemailer, the timeouts and every gate above stay as they are. The key
+  without a sender counts as no mailbox at all. It uses port 2465 because hosting companies commonly block 465 and
+  587; a self hosted instance with `SMTP_*` on those ports can meet the same block, as a connection timeout.
 - **Better Auth has no mandatory two factor mode.** `user.twoFactorEnabled` is `input: false` and
   `/two-factor/enable` wants a live session and the password, neither of which exists at sign up, so
   `databaseHooks.user.create` arms the flag and `two-factor-enrolment.ts` writes the `two_factor` row. That row is

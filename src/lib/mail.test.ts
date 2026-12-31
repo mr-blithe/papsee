@@ -26,4 +26,35 @@ describe('parseSmtpEnvironment', () => {
       parseSmtpEnvironment({ ...SMTP, SMTP_FROM: 'PapSee <mail@papsee.example>\r\nBcc: victim@example.com' }),
     ).toBe(null)
   })
+
+  it('sends through Resend when its key is set, from the address the instance chose', () => {
+    expect(
+      parseSmtpEnvironment({ RESEND_API_KEY: ' re_test_key ', SMTP_FROM: 'PapSee <noreply@papsee.example>' }),
+    ).toEqual({
+      host: 'smtp.resend.com',
+      port: 2465,
+      secure: true,
+      requireTLS: false,
+      auth: { user: 'resend', pass: 're_test_key' },
+      from: 'PapSee <noreply@papsee.example>',
+    })
+  })
+
+  it('prefers Resend over a mailbox that is still configured, and never mixes the two logins', () => {
+    expect(parseSmtpEnvironment({ ...SMTP, RESEND_API_KEY: 're_test_key' })).toMatchObject({
+      host: 'smtp.resend.com',
+      auth: { user: 'resend', pass: 're_test_key' },
+    })
+  })
+
+  it('leaves a mailbox alone when the Resend key is blank', () => {
+    expect(parseSmtpEnvironment({ ...SMTP, RESEND_API_KEY: '  ' })).toEqual(parseSmtpEnvironment(SMTP))
+  })
+
+  it('does not count a Resend key as configured mail without a safe sender address', () => {
+    expect(parseSmtpEnvironment({ RESEND_API_KEY: 're_test_key' })).toBe(null)
+    expect(
+      parseSmtpEnvironment({ RESEND_API_KEY: 're_test_key', SMTP_FROM: 'a@papsee.example\r\nBcc: victim@example.com' }),
+    ).toBe(null)
+  })
 })
