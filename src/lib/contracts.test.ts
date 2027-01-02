@@ -26,6 +26,32 @@ describe('contract seeds', () => {
     expect(privacy!.contentHtml).not.toMatch(/\bKVKK\b|Turkish|Turkey|Türkiye/)
   })
 
+  it('discloses cookieless page-view tracking in both privacy locales without dropping PostHog', () => {
+    const english = CONTRACT_SEEDS.find(({ type, locale }) => type === 'privacy' && locale === 'en')
+    const turkish = CONTRACT_SEEDS.find(({ type, locale }) => type === 'privacy' && locale === 'tr')
+
+    expect(english).toBeDefined()
+    expect(turkish).toBeDefined()
+
+    expect(english!.contentHtml).toContain('PostHog')
+    expect(english!.contentHtml).toContain('https://analytics.mbtapps.com')
+    expect(english!.contentHtml).toContain('cookieless page-view script')
+    expect(english!.contentHtml).toContain(
+      'page path, referrer, title, browser, operating system, device, screen size and language',
+    )
+    expect(english!.contentHtml).toContain('does not receive therapy or account data')
+    expect(english!.contentHtml).not.toMatch(/only analytics|PostHog is the only/i)
+
+    expect(turkish!.contentHtml).toContain('PostHog')
+    expect(turkish!.contentHtml).toContain('https://analytics.mbtapps.com')
+    expect(turkish!.contentHtml).toContain('çerez kullanmayan bir sayfa görüntüleme betiği')
+    expect(turkish!.contentHtml).toContain(
+      'sayfa yolunu, yönlendiren adresi, başlığı, tarayıcıyı, işletim sistemini, cihazı, ekran boyutunu ve dili',
+    )
+    expect(turkish!.contentHtml).toContain('Tedavi veya hesap verisi almaz')
+    expect(turkish!.contentHtml).not.toMatch(/tek analitik|yalnızca PostHog/i)
+  })
+
   it('chooses no governing law in either language of the terms', () => {
     const terms = CONTRACT_SEEDS.filter(({ type }) => type === 'terms')
 

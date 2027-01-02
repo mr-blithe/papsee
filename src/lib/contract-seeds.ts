@@ -4,8 +4,8 @@ export type ContractSeed = PublishedContract
 
 const PUBLISHED_AT = new Date('2026-08-10T00:00:00.000Z')
 const VERSION = '2026-08-10'
-const PRIVACY_PUBLISHED_AT = new Date('2026-12-31T00:00:00.000Z')
-const PRIVACY_VERSION = '2026-12-31'
+const PRIVACY_PUBLISHED_AT = new Date('2027-01-02T00:00:00.000Z')
+const PRIVACY_VERSION = '2027-01-02'
 
 export const CONTRACT_SEEDS = [
   {
@@ -16,7 +16,7 @@ export const CONTRACT_SEEDS = [
     summary: 'How PapSee collects, uses, stores, shares and deletes account and PAP therapy data.',
     publishedAt: PRIVACY_PUBLISHED_AT,
     contentHtml: `
-      <p><strong>Effective date:</strong> 31 December 2026</p>
+      <p><strong>Effective date:</strong> 2 January 2027</p>
       <p>This policy applies when you visit PapSee, create an account, import PAP device files, use the therapy screens, or contact us. PapSee determines how the personal data described here is processed. You can send privacy requests through the <a href="/contact">contact page</a>.</p>
 
       <h2>Data we process</h2>
@@ -51,6 +51,7 @@ export const CONTRACT_SEEDS = [
         <li>Vercel and Neon hosted the application and the database in Frankfurt, Germany, until 31 December 2026. The previous database stays with Neon as a fallback and is deleted by 30 January 2027 at the latest.</li>
         <li>Google receives authentication requests only if you choose Google sign-in.</li>
         <li>PostHog processes product usage events on servers in the European Union.</li>
+        <li>Every page loads a cookieless page-view script from https://analytics.mbtapps.com. It records the page path, referrer, title, browser, operating system, device, screen size and language, and it does not receive therapy or account data.</li>
         <li>Cloudflare processes the challenge on the contact and sign-up forms used to prevent automated abuse, and routes the usage events described above to PostHog.</li>
         <li>The configured email provider processes contact messages sent through the contact form, and the address confirmations and security codes we email to you.</li>
         <li>Public authorities or other recipients may receive data only when disclosure is legally required or necessary to establish, exercise or defend legal claims.</li>
@@ -74,6 +75,7 @@ export const CONTRACT_SEEDS = [
       <h2>Cookies and local storage</h2>
       <p>PapSee uses storage necessary for sign-in, security, language, theme, panel preferences, demo mode and shared views. These features are needed to provide the service or remember a choice you made. Opening a share link sets a cookie in the reader's browser that holds the link and nothing else; it is not readable by scripts and it expires with the link.</p>
       <p>PapSee also sets a product analytics cookie, provided by PostHog, that counts pages opened and a short list of named actions: creating an account, signing in, finishing an import, opening the example patient and sending a contact message. Web addresses are stripped of their query and fragment before they leave your browser, so the date of a night you were reading is never sent. Clicks, form contents, keystrokes and screen recordings are not collected, and imported therapy data is never sent. PapSee does not use advertising cookies and does not build advertising or profiling audiences.</p>
+      <p>Every page also loads a cookieless page-view script from https://analytics.mbtapps.com. It records the page path, referrer, title, browser, operating system, device, screen size and language. It does not receive therapy or account data.</p>
 
       <h2>Security</h2>
       <p>We use access controls, encrypted network connections, account separation and other technical and organisational measures appropriate to the data handled by the service. No internet service can guarantee absolute security. Keep your account credentials confidential and tell us promptly if you suspect unauthorised access.</p>
@@ -109,7 +111,7 @@ export const CONTRACT_SEEDS = [
     summary: 'PapSee hesap ve PAP tedavi verilerini nasıl toplar, kullanır, saklar, paylaşır ve siler.',
     publishedAt: PRIVACY_PUBLISHED_AT,
     contentHtml: `
-      <p><strong>Yürürlük tarihi:</strong> 31 Aralık 2026</p>
+      <p><strong>Yürürlük tarihi:</strong> 2 Ocak 2027</p>
       <p>Bu politika PapSee'yi ziyaret ettiğinizde, hesap oluşturduğunuzda, PAP cihazı dosyalarını içe aktardığınızda, tedavi ekranlarını kullandığınızda veya bizimle iletişime geçtiğinizde uygulanır. PapSee, burada açıklanan kişisel verilerin nasıl işleneceğini belirler. Gizlilik taleplerinizi <a href="/tr/contact">iletişim sayfası</a> üzerinden iletebilirsiniz.</p>
 
       <h2>İşlediğimiz veriler</h2>
@@ -144,6 +146,7 @@ export const CONTRACT_SEEDS = [
         <li>Vercel ve Neon, uygulamayı ve veritabanını 31 Aralık 2026 tarihine kadar Almanya'nın Frankfurt şehrinde barındırdı. Önceki veritabanı, geri dönüş gerekebileceği için bir süre daha Neon'da kalır ve en geç 30 Ocak 2027 tarihinde silinir.</li>
         <li>Google, yalnızca Google ile giriş yapmayı seçerseniz kimlik doğrulama isteklerini alır.</li>
         <li>PostHog, ürün kullanım olaylarını Avrupa Birliği'ndeki sunucularda işler.</li>
+        <li>Her sayfa https://analytics.mbtapps.com adresinden çerez kullanmayan bir sayfa görüntüleme betiği yükler. Bu betik sayfa yolunu, yönlendiren adresi, başlığı, tarayıcıyı, işletim sistemini, cihazı, ekran boyutunu ve dili kaydeder. Tedavi veya hesap verisi almaz.</li>
         <li>Cloudflare, otomatik kötüye kullanımı önlemek için iletişim ve kayıt formlarındaki doğrulama işlemini yürütür ve yukarıda anlatılan kullanım olaylarını PostHog'a yönlendirir.</li>
         <li>Yapılandırılmış e-posta sağlayıcısı, iletişim formu üzerinden gönderilen mesajları ve size e-postayla gönderdiğimiz adres doğrulama iletileri ile güvenlik kodlarını işler.</li>
         <li>Kamu kurumları veya diğer alıcılar yalnızca açıklamanın hukuken zorunlu olduğu ya da hukuki taleplerin oluşturulması, kullanılması veya savunulması için gerektiği durumlarda veri alabilir.</li>
@@ -167,6 +170,7 @@ export const CONTRACT_SEEDS = [
       <h2>Çerezler ve yerel depolama</h2>
       <p>PapSee giriş, güvenlik, dil, tema, panel tercihleri, demo modu ve paylaşılan görünümler için gerekli depolama araçlarını kullanır. Bunlar hizmeti sunmak veya yaptığınız bir seçimi hatırlamak için gereklidir. Bir paylaşım bağlantısını açmak, okuyan kişinin tarayıcısında yalnızca bağlantıyı tutan bir çerez oluşturur; bu çerez betikler tarafından okunamaz ve bağlantıyla birlikte sona erer.</p>
       <p>PapSee ayrıca PostHog tarafından sağlanan bir ürün analitiği çerezi kullanır. Bu çerez, açılan sayfaları ve adı belirli birkaç işlemi sayar: hesap oluşturma, giriş yapma, içe aktarımı tamamlama, örnek hastayı açma ve iletişim mesajı gönderme. Web adresleri tarayıcınızdan çıkmadan önce sorgu ve parça bölümlerinden arındırılır, böylece okuduğunuz gecenin tarihi hiçbir zaman gönderilmez. Tıklamalar, form içerikleri, tuş vuruşları ve ekran kayıtları toplanmaz; içe aktarılan tedavi verileri hiçbir zaman gönderilmez. PapSee reklam çerezi kullanmaz ve reklam veya profilleme kitleleri oluşturmaz.</p>
+      <p>Her sayfa ayrıca https://analytics.mbtapps.com adresinden çerez kullanmayan bir sayfa görüntüleme betiği yükler. Bu betik sayfa yolunu, yönlendiren adresi, başlığı, tarayıcıyı, işletim sistemini, cihazı, ekran boyutunu ve dili kaydeder. Tedavi veya hesap verisi almaz.</p>
 
       <h2>Güvenlik</h2>
       <p>Hizmetin işlediği verilere uygun erişim kontrolleri, şifreli ağ bağlantıları, hesap ayrımı ve diğer teknik ve idari tedbirleri uygularız. Hiçbir internet hizmeti mutlak güvenlik garanti edemez. Hesap bilgilerinizi gizli tutun ve yetkisiz erişimden şüphelenirseniz bize gecikmeden bildirin.</p>
