@@ -34,6 +34,16 @@ export default async function LocaleLayout({ children, params }: LayoutProps<'/[
 
   return (
     <html lang={locale} className={cn('font-sans', geist.variable)} suppressHydrationWarning>
+      <head>
+        <script
+          defer
+          src="https://analytics.mbtapps.com/script.js"
+          data-website-id="ab582324-80f2-44d1-8053-2006ee07cf71"
+          data-domains="papsee.com,www.papsee.com"
+          data-exclude-hash="true"
+          data-exclude-search="true"
+        />
+      </head>
       <body className="bg-background text-foreground">
         <NextIntlClientProvider>
           <ThemeProvider>
